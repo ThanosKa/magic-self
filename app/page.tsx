@@ -1,4 +1,3 @@
-import { auth } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { ScrollHeader } from "@/components/landing/scroll-header";
@@ -62,9 +61,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
-  const { userId } = await auth();
-
+export default function HomePage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -142,7 +139,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <ScrollHeader userId={userId} />
+      <ScrollHeader />
 
       <main className="flex-1">
         <Hero1

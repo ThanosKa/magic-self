@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { UserButton } from "@clerk/nextjs";
+import { UserButton, useAuth } from "@clerk/nextjs";
 import { scrollToSection } from "@/lib/utils/scroll";
 import { GitHubStars } from "@/components/shared/github-stars";
 import { Logo } from "@/components/logo";
@@ -17,10 +17,6 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-
-type TopMenuProps = {
-  userId: string | null;
-};
 
 type NavLinksProps = {
   mobile?: boolean;
@@ -67,8 +63,12 @@ const NavLinks = ({ mobile = false, onNavClick }: NavLinksProps) => (
   </>
 );
 
-export function TopMenu({ userId }: TopMenuProps) {
+export function TopMenu() {
   const [open, setOpen] = useState(false);
+  // Read auth on the client so the landing page can be prerendered. Until
+  // Clerk loads, isSignedIn is undefined and the Sign Up button shows, which
+  // matches what signed-out visitors and crawlers got from the server before.
+  const { isSignedIn } = useAuth();
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -108,7 +108,7 @@ export function TopMenu({ userId }: TopMenuProps) {
             <GitHubStars />
           </div>
 
-          {userId ? (
+          {isSignedIn ? (
             <UserButton afterSignOutUrl="/" />
           ) : (
             <Button size="sm" asChild>

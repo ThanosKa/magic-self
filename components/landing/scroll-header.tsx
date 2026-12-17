@@ -4,11 +4,7 @@ import { useEffect, useState } from "react";
 import { TopMenu } from "@/components/landing/top-menu";
 import { cn } from "@/lib/utils";
 
-type ScrollHeaderProps = {
-  userId: string | null;
-};
-
-export function ScrollHeader({ userId }: ScrollHeaderProps) {
+export function ScrollHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -31,7 +27,7 @@ export function ScrollHeader({ userId }: ScrollHeaderProps) {
           : "border-b/0 bg-transparent backdrop-blur-0"
       )}
     >
-      <TopMenu userId={userId} />
+      <TopMenu />
     </div>
   );
 }
